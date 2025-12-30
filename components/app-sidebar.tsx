@@ -13,6 +13,7 @@ import {
     Settings2,
     SquareTerminal,
     CreditCard,
+    Building2,
 } from "lucide-react"
 
 import { NavMain } from "@/components/nav-main"
@@ -49,6 +50,21 @@ const data = {
                 {
                     title: "Expenses",
                     url: "/dashboard/payment/expenses",
+                },
+            ],
+        },
+        {
+            title: "Business Group",
+            url: "#",
+            icon: Building2,
+            items: [
+                {
+                    title: "Business List",
+                    url: "/dashboard/business-group",
+                },
+                {
+                    title: "Business Main Page",
+                    url: "/dashboard/business",
                 },
             ],
         },

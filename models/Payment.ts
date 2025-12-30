@@ -14,9 +14,19 @@ const PaymentSchema = new mongoose.Schema(
         source: {
             type: String,
             required: true,
-            enum: ["meesho", "profit", "expense"],
+            enum: ["meesho", "profit", "expense", "business"],
             default: "meesho"
         },
+        businessId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Business",
+        },
+        description: {
+            type: String,
+            default: ""
+        },
+
+
         // Profit is calculated as 30% of amount, but we might want to store it if rules change.
         // For now, I'll calculate it on the fly or just store the amount.
         // User asked "we want price and selected 30 as a profit percentage".
@@ -33,4 +43,9 @@ const PaymentSchema = new mongoose.Schema(
     { timestamps: true }
 )
 
-export default mongoose.models.Payment || mongoose.model("Payment", PaymentSchema)
+// In Next.js dev mode, the model can sometimes be cached with an old schema.
+if (mongoose.models.Payment) {
+    delete mongoose.models.Payment;
+}
+export default mongoose.model("Payment", PaymentSchema)
+
